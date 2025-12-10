@@ -1,0 +1,208 @@
+2025-12-10 11:35:59,818 - __main__ - INFO - ✓ PASS: ETL: Download Kaggle Datasets
+2025-12-10 11:36:02,002 - __main__ - INFO - ✓ PASS: ETL: Ingest Property Data
+2025-12-10 11:36:14,539 - services.etl.pipelines.process_text_descriptions - INFO - → Loading all-mpnet-base-v2 model on cuda...
+2025-12-10 11:36:14,541 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-mpnet-base-v2
+E:\intrn\mhpp-master\.venv\lib\site-packages\huggingface_hub\file_download.py:143: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in E:\intrn\mhpp-master\models\sentence-transformers\models--sentence-transformers--all-mpnet-base-v2. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+2025-12-10 11:36:17,801 - huggingface_hub.file_download - WARNING - Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+2025-12-10 11:38:05,299 - services.etl.pipelines.process_text_descriptions - ERROR - ✗ Failed to load model: Torch not compiled with CUDA enabled
+2025-12-10 11:38:05,299 - services.etl.pipelines.process_text_descriptions - WARNING - ⚠ Will use fallback random embeddings
+2025-12-10 11:38:05,302 - __main__ - INFO - ✗ FAIL: ETL: Process Text Descriptions
+2025-12-10 11:38:05,316 - services.etl.pipelines.process_images - INFO - → Loading efficientnetv2_s model on cpu...
+Downloading: "https://download.pytorch.org/models/efficientnet_v2_s-dd5fe13b.pth" to C:\Users\Mihira/.cache\torch\hub\checkpoints\efficientnet_v2_s-dd5fe13b.pth
+
+================================================================================
+COMPREHENSIVE FEATURE VERIFICATION
+================================================================================
+
+[1/8] ETL PIPELINE MODULES (10 modules)
+--------------------------------------------------------------------------------
+
+  0%|          | 0.00/82.7M [00:00<?, ?B/s]
+  0%|          | 128k/82.7M [00:00<01:39, 866kB/s]
+  1%|          | 512k/82.7M [00:00<00:44, 1.93MB/s]
+  1%|          | 1.00M/82.7M [00:00<00:31, 2.68MB/s]
+  2%|▏         | 1.62M/82.7M [00:00<00:22, 3.77MB/s]
+  3%|▎         | 2.38M/82.7M [00:00<00:16, 4.98MB/s]
+  4%|▎         | 3.00M/82.7M [00:00<00:17, 4.74MB/s]
+  4%|▍         | 3.62M/82.7M [00:00<00:16, 5.16MB/s]
+  5%|▌         | 4.38M/82.7M [00:01<00:14, 5.67MB/s]
+  6%|▌         | 5.00M/82.7M [00:01<00:14, 5.47MB/s]
+  7%|▋         | 5.62M/82.7M [00:01<00:15, 5.17MB/s]
+  8%|▊         | 6.62M/82.7M [00:01<00:12, 6.25MB/s]
+  9%|▉         | 7.25M/82.7M [00:01<00:13, 5.95MB/s]
+ 10%|▉         | 7.88M/82.7M [00:01<00:17, 4.43MB/s]
+ 11%|█         | 9.00M/82.7M [00:01<00:13, 5.76MB/s]
+ 12%|█▏        | 9.62M/82.7M [00:02<00:13, 5.67MB/s]
+ 13%|█▎        | 10.4M/82.7M [00:02<00:14, 5.16MB/s]
+ 14%|█▍        | 11.4M/82.7M [00:02<00:12, 6.01MB/s]
+ 15%|█▍        | 12.1M/82.7M [00:02<00:12, 6.02MB/s]
+ 15%|█▌        | 12.8M/82.7M [00:02<00:16, 4.37MB/s]
+ 16%|█▋        | 13.6M/82.7M [00:02<00:14, 5.15MB/s]
+ 18%|█▊        | 14.6M/82.7M [00:02<00:11, 6.15MB/s]
+ 19%|█▊        | 15.4M/82.7M [00:03<00:11, 6.16MB/s]
+ 19%|█▉        | 16.1M/82.7M [00:03<00:13, 5.03MB/s]
+ 21%|██        | 17.2M/82.7M [00:03<00:11, 6.12MB/s]
+ 22%|██▏       | 18.0M/82.7M [00:03<00:10, 6.30MB/s]
+ 23%|██▎       | 18.8M/82.7M [00:03<00:10, 6.19MB/s]
+ 24%|██▎       | 19.5M/82.7M [00:03<00:10, 6.21MB/s]
+ 24%|██▍       | 20.1M/82.7M [00:04<00:14, 4.58MB/s]
+ 25%|██▌       | 20.8M/82.7M [00:04<00:14, 4.40MB/s]
+ 26%|██▌       | 21.2M/82.7M [00:04<00:18, 3.44MB/s]
+ 27%|██▋       | 22.2M/82.7M [00:04<00:14, 4.52MB/s]
+ 28%|██▊       | 22.9M/82.7M [00:04<00:17, 3.62MB/s]
+ 29%|██▉       | 24.0M/82.7M [00:05<00:12, 4.96MB/s]
+ 30%|██▉       | 24.6M/82.7M [00:05<00:12, 4.89MB/s]
+ 31%|███       | 25.2M/82.7M [00:05<00:11, 5.22MB/s]
+ 31%|███▏      | 25.9M/82.7M [00:05<00:11, 5.27MB/s]
+ 32%|███▏      | 26.5M/82.7M [00:05<00:11, 4.93MB/s]
+ 33%|███▎      | 27.1M/82.7M [00:05<00:11, 5.04MB/s]
+ 34%|███▎      | 27.8M/82.7M [00:05<00:12, 4.49MB/s]
+ 34%|███▍      | 28.4M/82.7M [00:05<00:11, 4.86MB/s]
+ 35%|███▌      | 29.0M/82.7M [00:06<00:11, 5.10MB/s]
+ 36%|███▌      | 29.6M/82.7M [00:06<00:10, 5.09MB/s]
+ 37%|███▋      | 30.2M/82.7M [00:06<00:10, 5.10MB/s]
+ 37%|███▋      | 30.8M/82.7M [00:06<00:11, 4.90MB/s]
+ 38%|███▊      | 31.4M/82.7M [00:06<00:10, 4.93MB/s]
+ 39%|███▊      | 31.9M/82.7M [00:06<00:11, 4.64MB/s]
+ 39%|███▉      | 32.4M/82.7M [00:06<00:13, 3.81MB/s]
+ 41%|████      | 33.5M/82.7M [00:07<00:09, 5.33MB/s]
+ 42%|████▏     | 34.4M/82.7M [00:07<00:08, 5.88MB/s]
+ 42%|████▏     | 35.0M/82.7M [00:07<00:08, 5.97MB/s]
+ 43%|████▎     | 35.8M/82.7M [00:07<00:07, 6.24MB/s]
+ 44%|████▍     | 36.5M/82.7M [00:07<00:07, 6.49MB/s]
+ 45%|████▌     | 37.2M/82.7M [00:07<00:07, 6.71MB/s]
+ 46%|████▌     | 38.0M/82.7M [00:07<00:06, 6.99MB/s]
+ 47%|████▋     | 38.8M/82.7M [00:07<00:06, 7.14MB/s]
+ 48%|████▊     | 39.6M/82.7M [00:07<00:05, 7.61MB/s]
+ 49%|████▉     | 40.5M/82.7M [00:08<00:05, 7.81MB/s]
+ 50%|█████     | 41.5M/82.7M [00:08<00:05, 8.32MB/s]
+ 51%|█████▏    | 42.5M/82.7M [00:08<00:04, 8.51MB/s]
+ 53%|█████▎    | 43.5M/82.7M [00:08<00:04, 8.80MB/s]
+ 54%|█████▎    | 44.4M/82.7M [00:08<00:04, 8.62MB/s]
+ 55%|█████▍    | 45.2M/82.7M [00:08<00:04, 8.47MB/s]
+ 56%|█████▌    | 46.1M/82.7M [00:08<00:04, 8.45MB/s]
+ 57%|█████▋    | 47.0M/82.7M [00:08<00:04, 8.40MB/s]
+ 58%|█████▊    | 47.9M/82.7M [00:08<00:05, 6.79MB/s]
+ 60%|█████▉    | 49.5M/82.7M [00:09<00:03, 9.10MB/s]
+ 61%|██████    | 50.5M/82.7M [00:09<00:03, 8.77MB/s]
+ 62%|██████▏   | 51.5M/82.7M [00:09<00:03, 8.91MB/s]
+ 63%|██████▎   | 52.5M/82.7M [00:09<00:03, 8.61MB/s]
+ 65%|██████▍   | 53.4M/82.7M [00:09<00:04, 6.75MB/s]
+ 67%|██████▋   | 55.1M/82.7M [00:09<00:03, 9.05MB/s]
+ 68%|██████▊   | 56.2M/82.7M [00:09<00:02, 9.66MB/s]
+ 69%|██████▉   | 57.4M/82.7M [00:10<00:05, 5.17MB/s]
+ 70%|███████   | 58.2M/82.7M [00:10<00:04, 5.52MB/s]
+ 71%|███████▏  | 59.0M/82.7M [00:10<00:04, 5.92MB/s]
+ 72%|███████▏  | 59.8M/82.7M [00:10<00:03, 6.29MB/s]
+ 73%|███████▎  | 60.5M/82.7M [00:10<00:04, 5.13MB/s]
+ 75%|███████▍  | 61.6M/82.7M [00:11<00:03, 6.31MB/s]
+ 75%|███████▌  | 62.4M/82.7M [00:11<00:04, 4.92MB/s]
+ 77%|███████▋  | 63.5M/82.7M [00:11<00:03, 5.97MB/s]
+ 78%|███████▊  | 64.2M/82.7M [00:11<00:03, 6.20MB/s]
+ 79%|███████▊  | 65.0M/82.7M [00:11<00:02, 6.34MB/s]
+ 80%|███████▉  | 65.8M/82.7M [00:11<00:03, 5.04MB/s]
+ 81%|████████▏ | 67.2M/82.7M [00:12<00:02, 7.04MB/s]
+ 82%|████████▏ | 68.1M/82.7M [00:12<00:02, 5.57MB/s]
+ 84%|████████▎ | 69.2M/82.7M [00:12<00:02, 6.58MB/s]
+ 85%|████████▍ | 70.1M/82.7M [00:12<00:01, 6.65MB/s]
+ 86%|████████▌ | 70.9M/82.7M [00:12<00:01, 6.72MB/s]
+ 87%|████████▋ | 71.6M/82.7M [00:12<00:01, 6.69MB/s]
+ 88%|████████▊ | 72.4M/82.7M [00:12<00:01, 6.62MB/s]
+ 88%|████████▊ | 73.1M/82.7M [00:13<00:01, 5.95MB/s]
+ 90%|████████▉ | 74.1M/82.7M [00:13<00:01, 6.97MB/s]
+ 91%|█████████ | 74.9M/82.7M [00:13<00:01, 7.15MB/s]
+ 91%|█████████▏| 75.6M/82.7M [00:13<00:01, 7.06MB/s]
+ 92%|█████████▏| 76.4M/82.7M [00:13<00:00, 7.06MB/s]
+ 93%|█████████▎| 77.1M/82.7M [00:13<00:00, 6.72MB/s]
+ 94%|█████████▍| 77.9M/82.7M [00:13<00:00, 6.29MB/s]
+ 95%|█████████▌| 78.8M/82.7M [00:13<00:00, 6.84MB/s]
+ 96%|█████████▌| 79.5M/82.7M [00:13<00:00, 6.99MB/s]
+ 97%|█████████▋| 80.2M/82.7M [00:14<00:00, 7.13MB/s]
+ 98%|█████████▊| 81.1M/82.7M [00:14<00:00, 7.46MB/s]
+ 99%|█████████▉| 82.0M/82.7M [00:14<00:00, 7.56MB/s]
+100%|██████████| 82.7M/82.7M [00:14<00:00, 6.02MB/s]
+2025-12-10 11:38:20,860 - services.etl.pipelines.process_images - INFO - ✓ Model loaded successfully (1024-dim)
+2025-12-10 11:38:20,860 - __main__ - INFO - ✗ FAIL: ETL: Process Images
+2025-12-10 11:38:20,863 - __main__ - INFO - ✗ FAIL: ETL: Compute Geo Features
+2025-12-10 11:38:20,863 - __main__ - ERROR -   Error: 'return' outside function (compute_geo_features.py, line 330)
+2025-12-10 11:38:20,865 - services.etl.pipelines.compute_poi_features - WARNING - ⚠ OSMnx not available, will use mock POI counts
+2025-12-10 11:38:20,865 - __main__ - INFO - ✗ FAIL: ETL: Compute POI Features
+2025-12-10 11:38:20,866 - __main__ - INFO - ✗ FAIL: ETL: Compute Demographics
+2025-12-10 11:38:20,867 - __main__ - INFO - ✗ FAIL: ETL: Compute Temporal Features
+2025-12-10 11:38:20,868 - __main__ - INFO - ✗ FAIL: ETL: Merge Features
+2025-12-10 11:38:20,869 - __main__ - INFO - ✓ PASS: ETL: Save Final Dataset
+2025-12-10 11:38:20,872 - __main__ - INFO - ✗ FAIL: ETL: Prefect Orchestration
+2025-12-10 11:38:20,872 - __main__ - ERROR -   Error: 'return' outside function (prefect_flow.py, line 343)
+2025-12-10 11:38:20,872 - __main__ - INFO - ✗ FAIL: ML: Text Encoder
+2025-12-10 11:38:20,872 - __main__ - ERROR -   Error: No module named 'services.model_train'
+2025-12-10 11:38:20,872 - __main__ - INFO - ✗ FAIL: ML: Image Encoder
+2025-12-10 11:38:20,872 - __main__ - ERROR -   Error: No module named 'services.model_train'
+2025-12-10 11:38:20,872 - __main__ - INFO - ✗ FAIL: ML: Tabular Encoder
+2025-12-10 11:38:20,872 - __main__ - ERROR -   Error: No module named 'services.model_train'
+2025-12-10 11:38:20,873 - __main__ - INFO - ✗ FAIL: ML: Geo Encoder
+2025-12-10 11:38:20,873 - __main__ - ERROR -   Error: No module named 'services.model_train'
+2025-12-10 11:38:20,873 - __main__ - INFO - ✗ FAIL: ML: Multimodal Encoder
+2025-12-10 11:38:20,873 - __main__ - ERROR -   Error: No module named 'services.model_train'
+2025-12-10 11:38:20,873 - __main__ - INFO - ✗ FAIL: ML: Fusion Model
+2025-12-10 11:38:20,873 - __main__ - ERROR -   Error: No module named 'services.model_train'
+2025-12-10 11:38:20,873 - __main__ - INFO - ✗ FAIL: ML: Model Server
+2025-12-10 11:38:20,873 - __main__ - ERROR -   Error: No module named 'services.model_train'
+E:\intrn\mhpp-master\.venv\lib\site-packages\pydantic\_internal\_config.py:345: UserWarning: Valid config keys have changed in V2:
+* 'schema_extra' has been renamed to 'json_schema_extra'
+  warnings.warn(message, UserWarning)
+2025-12-10 11:38:21,650 - __main__ - INFO - ✓ PASS: API: 14+ Endpoints (19 found)
+2025-12-10 11:38:21,650 - __main__ - INFO - ✓ PASS: API: Request/Response Models
+2025-12-10 11:38:22,032 - __main__ - INFO - ✓ PASS: DB: Property Table
+2025-12-10 11:38:22,032 - __main__ - INFO - ✓ PASS: DB: PropertyText (768D embeddings)
+2025-12-10 11:38:22,032 - __main__ - INFO - ✓ PASS: DB: PropertyImage (1024D embeddings)
+2025-12-10 11:38:22,032 - __main__ - INFO - ✓ PASS: DB: GeoFeatures (256D embeddings)
+2025-12-10 11:38:22,032 - __main__ - INFO - ✓ PASS: DB: POIFeatures (9 categories)
+2025-12-10 11:38:22,032 - __main__ - INFO - ✓ PASS: DB: All 9 Tables Defined
+2025-12-10 11:38:22,064 - __main__ - INFO - ✗ FAIL: Explainability: SHAP
+2025-12-10 11:38:22,064 - __main__ - ERROR -   Error: unexpected indent (explainability.py, line 408)
+2025-12-10 11:38:22,066 - __main__ - INFO - ✗ FAIL: Explainability: Grad-CAM
+2025-12-10 11:38:22,066 - __main__ - ERROR -   Error: unexpected indent (explainability.py, line 408)
+2025-12-10 11:38:22,067 - __main__ - INFO - ✗ FAIL: Explainability: Feature Importance
+2025-12-10 11:38:22,067 - __main__ - ERROR -   Error: unexpected indent (explainability.py, line 408)
+2025-12-10 11:38:22,069 - __main__ - INFO - ✓ PASS: Validation: Test Suite
+
+[2/8] ML MODEL IMPLEMENTATIONS (7 components)
+--------------------------------------------------------------------------------
+
+[3/8] FASTAPI BACKEND (14+ endpoints)
+--------------------------------------------------------------------------------
+
+[4/8] DATABASE SCHEMA (9 tables)
+--------------------------------------------------------------------------------
+
+[5/8] EXPLAINABILITY (SHAP + Grad-CAM)
+--------------------------------------------------------------------------------
+
+[6/8] VALIDATION SUITE
+--------------------------------------------------------------------------------
+
+================================================================================
+VERIFICATION SUMMARY
+================================================================================
+✓ PASSED: 12
+✗ FAILED: 18
+TOTAL:    30
+SUCCESS RATE: 40.0%
+
+Errors (12):
+  • ETL: Compute Geo Features: 'return' outside function (compute_geo_features.py, line 330)
+  • ETL: Prefect Orchestration: 'return' outside function (prefect_flow.py, line 343)
+  • ML: Text Encoder: No module named 'services.model_train'
+  • ML: Image Encoder: No module named 'services.model_train'
+  • ML: Tabular Encoder: No module named 'services.model_train'
+  • ML: Geo Encoder: No module named 'services.model_train'
+  • ML: Multimodal Encoder: No module named 'services.model_train'
+  • ML: Fusion Model: No module named 'services.model_train'
+  • ML: Model Server: No module named 'services.model_train'
+  • Explainability: SHAP: unexpected indent (explainability.py, line 408)
+  • Explainability: Grad-CAM: unexpected indent (explainability.py, line 408)
+  • Explainability: Feature Importance: unexpected indent (explainability.py, line 408)
+================================================================================

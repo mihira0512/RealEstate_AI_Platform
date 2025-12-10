@@ -1,0 +1,96 @@
+2025-12-10 11:39:30,009 - __main__ - INFO - ✓ PASS: ETL: Download Kaggle Datasets
+2025-12-10 11:39:30,363 - __main__ - INFO - ✓ PASS: ETL: Ingest Property Data
+2025-12-10 11:39:33,741 - services.etl.pipelines.process_text_descriptions - INFO - → Loading all-mpnet-base-v2 model on cuda...
+2025-12-10 11:39:33,743 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-mpnet-base-v2
+2025-12-10 11:39:37,022 - services.etl.pipelines.process_text_descriptions - ERROR - ✗ Failed to load model: Torch not compiled with CUDA enabled
+2025-12-10 11:39:37,022 - services.etl.pipelines.process_text_descriptions - WARNING - ⚠ Will use fallback random embeddings
+2025-12-10 11:39:37,025 - __main__ - INFO - ✗ FAIL: ETL: Process Text Descriptions
+2025-12-10 11:39:37,027 - services.etl.pipelines.process_images - INFO - → Loading efficientnetv2_s model on cpu...
+2025-12-10 11:39:37,342 - services.etl.pipelines.process_images - INFO - ✓ Model loaded successfully (1024-dim)
+2025-12-10 11:39:37,343 - __main__ - INFO - ✗ FAIL: ETL: Process Images
+2025-12-10 11:39:37,369 - services.etl.pipelines.compute_geo_features - WARNING - ⚠ h3 library not available
+2025-12-10 11:39:37,369 - services.etl.pipelines.compute_geo_features - WARNING - ⚠ geopy library not available
+2025-12-10 11:39:37,369 - __main__ - INFO - ✗ FAIL: ETL: Compute Geo Features
+2025-12-10 11:39:37,371 - services.etl.pipelines.compute_poi_features - WARNING - ⚠ OSMnx not available, will use mock POI counts
+2025-12-10 11:39:37,371 - __main__ - INFO - ✗ FAIL: ETL: Compute POI Features
+2025-12-10 11:39:37,372 - __main__ - INFO - ✗ FAIL: ETL: Compute Demographics
+2025-12-10 11:39:37,372 - __main__ - INFO - ✗ FAIL: ETL: Compute Temporal Features
+2025-12-10 11:39:37,374 - __main__ - INFO - ✗ FAIL: ETL: Merge Features
+2025-12-10 11:39:37,374 - __main__ - INFO - ✓ PASS: ETL: Save Final Dataset
+2025-12-10 11:39:37,401 - __main__ - INFO - ✗ FAIL: ETL: Prefect Orchestration
+2025-12-10 11:39:37,401 - __main__ - ERROR -   Error: No module named 'pipelines'
+2025-12-10 11:39:37,401 - __main__ - INFO - ✗ FAIL: ML: Text Encoder
+2025-12-10 11:39:37,401 - __main__ - ERROR -   Error: No module named 'services.model_train'
+2025-12-10 11:39:37,401 - __main__ - INFO - ✗ FAIL: ML: Image Encoder
+2025-12-10 11:39:37,401 - __main__ - ERROR -   Error: No module named 'services.model_train'
+2025-12-10 11:39:37,402 - __main__ - INFO - ✗ FAIL: ML: Tabular Encoder
+2025-12-10 11:39:37,402 - __main__ - ERROR -   Error: No module named 'services.model_train'
+2025-12-10 11:39:37,402 - __main__ - INFO - ✗ FAIL: ML: Geo Encoder
+2025-12-10 11:39:37,402 - __main__ - ERROR -   Error: No module named 'services.model_train'
+2025-12-10 11:39:37,402 - __main__ - INFO - ✗ FAIL: ML: Multimodal Encoder
+2025-12-10 11:39:37,402 - __main__ - ERROR -   Error: No module named 'services.model_train'
+2025-12-10 11:39:37,402 - __main__ - INFO - ✗ FAIL: ML: Fusion Model
+2025-12-10 11:39:37,402 - __main__ - ERROR -   Error: No module named 'services.model_train'
+2025-12-10 11:39:37,402 - __main__ - INFO - ✗ FAIL: ML: Model Server
+2025-12-10 11:39:37,402 - __main__ - ERROR -   Error: No module named 'services.model_train'
+E:\intrn\mhpp-master\.venv\lib\site-packages\pydantic\_internal\_config.py:345: UserWarning: Valid config keys have changed in V2:
+* 'schema_extra' has been renamed to 'json_schema_extra'
+  warnings.warn(message, UserWarning)
+2025-12-10 11:39:37,741 - __main__ - INFO - ✓ PASS: API: 14+ Endpoints (19 found)
+2025-12-10 11:39:37,741 - __main__ - INFO - ✓ PASS: API: Request/Response Models
+2025-12-10 11:39:37,917 - __main__ - INFO - ✓ PASS: DB: Property Table
+2025-12-10 11:39:37,917 - __main__ - INFO - ✓ PASS: DB: PropertyText (768D embeddings)
+2025-12-10 11:39:37,917 - __main__ - INFO - ✓ PASS: DB: PropertyImage (1024D embeddings)
+2025-12-10 11:39:37,917 - __main__ - INFO - ✓ PASS: DB: GeoFeatures (256D embeddings)
+2025-12-10 11:39:37,917 - __main__ - INFO - ✓ PASS: DB: POIFeatures (9 categories)
+2025-12-10 11:39:37,917 - __main__ - INFO - ✓ PASS: DB: All 9 Tables Defined
+2025-12-10 11:39:37,948 - services.api.app.models.explainability - WARNING - SHAP not available - install with: pip install shap
+2025-12-10 11:39:37,948 - __main__ - INFO - ✗ FAIL: Explainability: SHAP
+2025-12-10 11:39:37,948 - __main__ - ERROR -   Error: __init__() missing 1 required positional argument: 'model'
+2025-12-10 11:39:37,949 - __main__ - INFO - ✓ PASS: Explainability: Grad-CAM
+2025-12-10 11:39:37,949 - __main__ - INFO - ✗ FAIL: Explainability: Feature Importance
+2025-12-10 11:39:37,949 - __main__ - ERROR -   Error: __init__() missing 1 required positional argument: 'model'
+2025-12-10 11:39:37,950 - __main__ - INFO - ✓ PASS: Validation: Test Suite
+
+================================================================================
+COMPREHENSIVE FEATURE VERIFICATION
+================================================================================
+
+[1/8] ETL PIPELINE MODULES (10 modules)
+--------------------------------------------------------------------------------
+
+[2/8] ML MODEL IMPLEMENTATIONS (7 components)
+--------------------------------------------------------------------------------
+
+[3/8] FASTAPI BACKEND (14+ endpoints)
+--------------------------------------------------------------------------------
+
+[4/8] DATABASE SCHEMA (9 tables)
+--------------------------------------------------------------------------------
+
+[5/8] EXPLAINABILITY (SHAP + Grad-CAM)
+--------------------------------------------------------------------------------
+
+[6/8] VALIDATION SUITE
+--------------------------------------------------------------------------------
+
+================================================================================
+VERIFICATION SUMMARY
+================================================================================
+✓ PASSED: 13
+✗ FAILED: 17
+TOTAL:    30
+SUCCESS RATE: 43.3%
+
+Errors (10):
+  • ETL: Prefect Orchestration: No module named 'pipelines'
+  • ML: Text Encoder: No module named 'services.model_train'
+  • ML: Image Encoder: No module named 'services.model_train'
+  • ML: Tabular Encoder: No module named 'services.model_train'
+  • ML: Geo Encoder: No module named 'services.model_train'
+  • ML: Multimodal Encoder: No module named 'services.model_train'
+  • ML: Fusion Model: No module named 'services.model_train'
+  • ML: Model Server: No module named 'services.model_train'
+  • Explainability: SHAP: __init__() missing 1 required positional argument: 'model'
+  • Explainability: Feature Importance: __init__() missing 1 required positional argument: 'model'
+================================================================================

@@ -1,0 +1,38 @@
+{
+  "name": "mhpp-web",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "14.0.0",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "deck.gl": "^9.0.0",
+    "@deck.gl/react": "^9.0.0",
+    "@deck.gl/layers": "^9.0.0",
+    "mapbox-gl": "^2.15.0",
+    "three": "^r156",
+    "react-three-fiber": "^8.14.0",
+    "drei": "^9.86.0",
+    "plotly.js": "^2.26.0",
+    "react-plotly.js": "^2.11.2",
+    "axios": "^1.6.0",
+    "zustand": "^4.4.0",
+    "tailwindcss": "^3.3.0",
+    "autoprefixer": "^10.4.14",
+    "postcss": "^8.4.31"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/react": "^18.2.0",
+    "typescript": "^5.3.0",
+    "eslint": "^8.55.0",
+    "eslint-config-next": "14.0.0"
+  }
+}

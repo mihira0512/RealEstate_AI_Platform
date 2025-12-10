@@ -1,0 +1,444 @@
+{
+  "timestamp": "2025-12-10T13:43:47.456403",
+  "total_tests": 94,
+  "passed_tests": 94,
+  "failed_tests": 0,
+  "categories": {
+    "1\ufe0f\u20e3  ZIP FILE EXTRACTION & DATA": {
+      "tests": [
+        {
+          "name": "ZIP exists: archive.zip",
+          "status": "PASS"
+        },
+        {
+          "name": "ZIP exists: austrailian.zip",
+          "status": "PASS"
+        },
+        {
+          "name": "ZIP exists: image_house.zip",
+          "status": "PASS"
+        },
+        {
+          "name": "ZIP exists: melborne.zip",
+          "status": "PASS"
+        },
+        {
+          "name": "ZIP exists: mhpp-master.zip",
+          "status": "PASS"
+        },
+        {
+          "name": "ZIP exists: MultiLevelDenseLayerNN-main.zip",
+          "status": "PASS"
+        },
+        {
+          "name": "ZIP exists: UK Property Price official data.zip",
+          "status": "PASS"
+        },
+        {
+          "name": "ZIP exists: usa.zip",
+          "status": "PASS"
+        },
+        {
+          "name": "data/raw directory exists",
+          "status": "PASS"
+        },
+        {
+          "name": "data/raw contains files (>100 files extracted)",
+          "status": "PASS"
+        },
+        {
+          "name": "CSV files extracted (16 found)",
+          "status": "PASS"
+        }
+      ],
+      "passed": 11,
+      "failed": 0
+    },
+    "2\ufe0f\u20e3  ETL PIPELINE MODULES": {
+      "tests": [
+        {
+          "name": "Module exists: download_kaggle_datasets.py",
+          "status": "PASS"
+        },
+        {
+          "name": "Module has content (>100 lines): download_kaggle_datasets.py",
+          "status": "PASS"
+        },
+        {
+          "name": "Module exists: ingest_property_data.py",
+          "status": "PASS"
+        },
+        {
+          "name": "Module has content (>100 lines): ingest_property_data.py",
+          "status": "PASS"
+        },
+        {
+          "name": "Module exists: process_text_descriptions.py",
+          "status": "PASS"
+        },
+        {
+          "name": "Module has content (>100 lines): process_text_descriptions.py",
+          "status": "PASS"
+        },
+        {
+          "name": "Module exists: process_images.py",
+          "status": "PASS"
+        },
+        {
+          "name": "Module has content (>100 lines): process_images.py",
+          "status": "PASS"
+        },
+        {
+          "name": "Module exists: compute_geo_features.py",
+          "status": "PASS"
+        },
+        {
+          "name": "Module has content (>100 lines): compute_geo_features.py",
+          "status": "PASS"
+        },
+        {
+          "name": "Module exists: compute_poi_features.py",
+          "status": "PASS"
+        },
+        {
+          "name": "Module has content (>100 lines): compute_poi_features.py",
+          "status": "PASS"
+        },
+        {
+          "name": "Module exists: compute_demographics.py",
+          "status": "PASS"
+        },
+        {
+          "name": "Module has content (>100 lines): compute_demographics.py",
+          "status": "PASS"
+        },
+        {
+          "name": "Module exists: compute_temporal_features.py",
+          "status": "PASS"
+        },
+        {
+          "name": "Module has content (>100 lines): compute_temporal_features.py",
+          "status": "PASS"
+        },
+        {
+          "name": "Module exists: merge_features.py",
+          "status": "PASS"
+        },
+        {
+          "name": "Module has content (>100 lines): merge_features.py",
+          "status": "PASS"
+        },
+        {
+          "name": "Module exists: save_final_dataset.py",
+          "status": "PASS"
+        },
+        {
+          "name": "Module has content (>100 lines): save_final_dataset.py",
+          "status": "PASS"
+        },
+        {
+          "name": "Prefect orchestration exists",
+          "status": "PASS"
+        },
+        {
+          "name": "Prefect flow has @flow decorator",
+          "status": "PASS"
+        }
+      ],
+      "passed": 22,
+      "failed": 0
+    },
+    "3\ufe0f\u20e3  ML MODEL COMPONENTS": {
+      "tests": [
+        {
+          "name": "Model file exists: encoders.py",
+          "status": "PASS"
+        },
+        {
+          "name": "Model file exists: fusion_model.py",
+          "status": "PASS"
+        },
+        {
+          "name": "Model file exists: model_server.py",
+          "status": "PASS"
+        },
+        {
+          "name": "Model file exists: __init__.py",
+          "status": "PASS"
+        },
+        {
+          "name": "Encoder defined: TextEncoder",
+          "status": "PASS"
+        },
+        {
+          "name": "Encoder defined: ImageEncoder",
+          "status": "PASS"
+        },
+        {
+          "name": "Encoder defined: TabularEncoder",
+          "status": "PASS"
+        },
+        {
+          "name": "Encoder defined: GeoEncoder",
+          "status": "PASS"
+        },
+        {
+          "name": "Encoder defined: MultimodalEncoder",
+          "status": "PASS"
+        },
+        {
+          "name": "MultiHeadFusionLayer defined",
+          "status": "PASS"
+        },
+        {
+          "name": "PyTorch Lightning integration",
+          "status": "PASS"
+        }
+      ],
+      "passed": 11,
+      "failed": 0
+    },
+    "4\ufe0f\u20e3  FASTAPI BACKEND ENDPOINTS": {
+      "tests": [
+        {
+          "name": "main.py exists",
+          "status": "PASS"
+        },
+        {
+          "name": "Endpoint defined: Predict",
+          "status": "PASS"
+        },
+        {
+          "name": "Endpoint defined: Predict Raw",
+          "status": "PASS"
+        },
+        {
+          "name": "Endpoint defined: Predict Batch",
+          "status": "PASS"
+        },
+        {
+          "name": "Endpoint defined: Explain",
+          "status": "PASS"
+        },
+        {
+          "name": "Endpoint defined: Explain SHAP",
+          "status": "PASS"
+        },
+        {
+          "name": "Endpoint defined: Explain Grad-CAM",
+          "status": "PASS"
+        },
+        {
+          "name": "Endpoint defined: Property Fetch",
+          "status": "PASS"
+        },
+        {
+          "name": "Endpoint defined: Property Search",
+          "status": "PASS"
+        },
+        {
+          "name": "Endpoint defined: Market Trends",
+          "status": "PASS"
+        },
+        {
+          "name": "Endpoint defined: Market Macro",
+          "status": "PASS"
+        },
+        {
+          "name": "Endpoint defined: Geo Nearby",
+          "status": "PASS"
+        },
+        {
+          "name": "Endpoint defined: Geo POIs",
+          "status": "PASS"
+        },
+        {
+          "name": "Endpoint defined: Portfolio Simulate",
+          "status": "PASS"
+        },
+        {
+          "name": "Endpoint defined: Portfolio Optimize",
+          "status": "PASS"
+        },
+        {
+          "name": "Endpoint defined: Health Check",
+          "status": "PASS"
+        },
+        {
+          "name": "API schemas directory exists",
+          "status": "PASS"
+        }
+      ],
+      "passed": 17,
+      "failed": 0
+    },
+    "5\ufe0f\u20e3  DATABASE SCHEMA & TABLES": {
+      "tests": [
+        {
+          "name": "Database schema file exists",
+          "status": "PASS"
+        },
+        {
+          "name": "Database table defined: Property",
+          "status": "PASS"
+        },
+        {
+          "name": "Database table defined: PropertyText",
+          "status": "PASS"
+        },
+        {
+          "name": "Database table defined: PropertyImage",
+          "status": "PASS"
+        },
+        {
+          "name": "Database table defined: GeoFeatures",
+          "status": "PASS"
+        },
+        {
+          "name": "Database table defined: POIFeatures",
+          "status": "PASS"
+        },
+        {
+          "name": "Database table defined: DemographicFeatures",
+          "status": "PASS"
+        },
+        {
+          "name": "Database table defined: TemporalFeatures",
+          "status": "PASS"
+        },
+        {
+          "name": "Database table defined: ModelPrediction",
+          "status": "PASS"
+        },
+        {
+          "name": "Database table defined: User",
+          "status": "PASS"
+        }
+      ],
+      "passed": 10,
+      "failed": 0
+    },
+    "6\ufe0f\u20e3  AUTHENTICATION & SECURITY": {
+      "tests": [
+        {
+          "name": "Core security module exists",
+          "status": "PASS"
+        },
+        {
+          "name": "Security component: security.py",
+          "status": "PASS"
+        },
+        {
+          "name": "Security component: config.py",
+          "status": "PASS"
+        },
+        {
+          "name": "Auth endpoints defined",
+          "status": "PASS"
+        }
+      ],
+      "passed": 4,
+      "failed": 0
+    },
+    "7\ufe0f\u20e3  EXPLAINABILITY ENGINE": {
+      "tests": [
+        {
+          "name": "Explainability module exists",
+          "status": "PASS"
+        },
+        {
+          "name": "SHAP integration",
+          "status": "PASS"
+        },
+        {
+          "name": "Grad-CAM implementation",
+          "status": "PASS"
+        }
+      ],
+      "passed": 3,
+      "failed": 0
+    },
+    "8\ufe0f\u20e3  DASHBOARD FRONTEND": {
+      "tests": [
+        {
+          "name": "Frontend directory exists",
+          "status": "PASS"
+        },
+        {
+          "name": "Next.js config exists",
+          "status": "PASS"
+        },
+        {
+          "name": "package.json exists",
+          "status": "PASS"
+        },
+        {
+          "name": "Pages directory exists",
+          "status": "PASS"
+        },
+        {
+          "name": "Components directory exists",
+          "status": "PASS"
+        },
+        {
+          "name": "Map/3D component exists",
+          "status": "PASS"
+        }
+      ],
+      "passed": 6,
+      "failed": 0
+    },
+    "9\ufe0f\u20e3  DATA PROCESSING & FEATURES": {
+      "tests": [
+        {
+          "name": "processed/ directory exists",
+          "status": "PASS"
+        },
+        {
+          "name": "final/ directory exists",
+          "status": "PASS"
+        },
+        {
+          "name": "Processed data exists (>10 files)",
+          "status": "PASS"
+        },
+        {
+          "name": "Final data exists (>1 file)",
+          "status": "PASS"
+        }
+      ],
+      "passed": 4,
+      "failed": 0
+    },
+    "\ud83d\udd1f CONFIGURATION & ENVIRONMENT": {
+      "tests": [
+        {
+          "name": "Config/env file exists: .env.example",
+          "status": "PASS"
+        },
+        {
+          "name": "Config/env file exists: docker-compose.yml",
+          "status": "PASS"
+        },
+        {
+          "name": "Config/env file exists: .github/",
+          "status": "PASS"
+        },
+        {
+          "name": "Requirements file: services/etl/requirements.txt",
+          "status": "PASS"
+        },
+        {
+          "name": "Requirements file: services/api/requirements.txt",
+          "status": "PASS"
+        },
+        {
+          "name": "Requirements file: services/model-train/requirements.txt",
+          "status": "PASS"
+        }
+      ],
+      "passed": 6,
+      "failed": 0
+    }
+  }
+}

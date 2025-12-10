@@ -1,0 +1,147 @@
+version: "3.8"
+
+services:
+  # PostgreSQL Database with PostGIS
+  db:
+    image: postgis/postgis:15-3.3
+    container_name: mhpp_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: mhpp
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - mhpp_network
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: mhpp_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - mhpp_network
+
+  # FastAPI Backend
+  api:
+    build:
+      context: .
+      dockerfile: services/api/Dockerfile
+    container_name: mhpp_api
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+asyncpg://postgres:password@db:5432/mhpp
+      REDIS_URL: redis://redis:6379/0
+      DEBUG: "true"
+      ENABLE_GPU: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./services/api/app:/app
+      - ./models:/models
+    networks:
+      - mhpp_network
+    restart: unless-stopped
+
+  # Next.js Frontend
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    container_name: mhpp_web
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000/api/v1
+      NODE_ENV: development
+    depends_on:
+      - api
+    volumes:
+      - ./web/app:/app
+      - /app/node_modules
+    networks:
+      - mhpp_network
+    restart: unless-stopped
+
+  # MLflow Tracking Server
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:latest
+    container_name: mhpp_mlflow
+    ports:
+      - "5000:5000"
+    environment:
+      BACKEND_STORE_URI: postgresql://postgres:password@db:5432/mlflow
+    depends_on:
+      - db
+    networks:
+      - mhpp_network
+    restart: unless-stopped
+
+  # ETL Worker (Prefect)
+  etl:
+    build:
+      context: .
+      dockerfile: services/etl/Dockerfile
+    container_name: mhpp_etl
+    environment:
+      DATABASE_URL: postgresql://postgres:password@db:5432/mhpp
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      - db
+      - redis
+    volumes:
+      - ./services/etl:/app
+      - ./data:/data
+    networks:
+      - mhpp_network
+    restart: unless-stopped
+
+  # Model Training (Optional - runs on demand)
+  model-train:
+    build:
+      context: .
+      dockerfile: services/model-train/Dockerfile
+    container_name: mhpp_model_train
+    environment:
+      DATABASE_URL: postgresql://postgres:password@db:5432/mhpp
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+    depends_on:
+      - db
+      - mlflow
+    volumes:
+      - ./services/model-train:/app
+      - ./models:/models
+      - ./data:/data
+    networks:
+      - mhpp_network
+    profiles:
+      - training
+
+networks:
+  mhpp_network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local

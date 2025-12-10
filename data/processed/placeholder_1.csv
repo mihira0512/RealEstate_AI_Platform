@@ -1,0 +1,4 @@
+id,address,suburb,price,bedrooms,bathrooms,latitude,longitude,property_type,h3_index,distance_to_cbd_km
+1,"123 Main St, Melbourne, VIC 3000",Melbourne,875000,3,2,-37.8136,144.9631,house,8b3283473541fff,0.5
+2,"456 Park Ave, Fitzroy, VIC 3065",Fitzroy,650000,2,1,-37.805,144.99,apartment,8b3283473645fff,2.3
+3,"789 Oak Rd, Brighton, VIC 3186",Brighton,1250000,4,2,-37.91,144.995,house,8b3283473741fff,8.2

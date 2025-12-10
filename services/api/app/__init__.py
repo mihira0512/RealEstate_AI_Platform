@@ -1,0 +1,1 @@
+"""MHPP-Upgrade FastAPI Application"""
