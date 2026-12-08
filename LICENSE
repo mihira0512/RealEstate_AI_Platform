@@ -1,10 +1,10 @@
 MIT License
 
-<<<<<<< HEAD
 Copyright (c) 2024 MHPP-Upgrade Contributors
-=======
-Copyright (c) 2025 mihira0512
->>>>>>> 9e818dde84d058ef1f7476b76dbece462706913a
+Copyright (c) 2025 Mihira Puja
+
+This licence covers this repository's own code (services/, web/, scripts/, docs/).
+Third-party research code and data under data/raw/ are not covered; see ReadMe.md.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
